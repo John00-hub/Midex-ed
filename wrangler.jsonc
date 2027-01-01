@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "midex-digital-studio",
+  "main": ".open-next/worker.js",
+  "upload_source_maps": true,
+  "compatibility_date": "2026-12-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [
+    { "pattern": "midexdigitalstudio.com.ng", "custom_domain": true },
+    { "pattern": "www.midexdigitalstudio.com.ng", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

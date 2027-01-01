@@ -1,0 +1,195 @@
+/* Site-wide accessibility, form, and responsive polish layered over the original visual system. */
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 12px;
+  left: 12px;
+  padding: 12px 16px;
+  transform: translateY(-160%);
+  border: 1px solid var(--gold-light);
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper-bright);
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform .18s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+#main-content:focus { outline: none; }
+.orb-stage:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 5px; border-radius: 50%; }
+
+.hero h1 { max-width: 760px; font-size: clamp(48px, 5.55vw, 78px); }
+.hero-lede { max-width: 540px; }
+.hero-note { gap: 11px; }
+.hero-disciplines { gap: 14px; }
+.marquee-copy { letter-spacing: .12em; }
+.work-card-peach .work-visual, .work-card-warm .work-visual, .work-card-lilac .work-visual, .work-card-blue .work-visual { aspect-ratio: 1.65; }
+.work-visual img { object-position: center top; }
+.work-card-lilac .work-visual img { object-fit: cover; object-position: center; padding: 0; }
+.service-row { grid-template-columns: 64px minmax(0, 1.25fr) minmax(185px, .8fr) 44px; gap: clamp(16px, 2.5vw, 38px); }
+.service-row-main h3 { max-width: 620px; }
+.services-footnote { max-width: 840px; }
+
+/* Make enquiry labels and controls comfortable to scan and use on touch screens. */
+.inquiry-form { gap: 20px; }
+.inquiry-form label {
+  gap: 8px;
+  color: #d0d5dc;
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .045em;
+  line-height: 1.45;
+}
+.field-label { display: block; }
+.required-mark { color: var(--gold-light); }
+.optional-label { margin-left: 5px; color: #a9b2be; font-size: 9px; font-weight: 400; letter-spacing: .015em; text-transform: none; }
+.inquiry-form input,
+.inquiry-form select,
+.inquiry-form textarea {
+  min-height: 48px;
+  padding: 11px 2px;
+  color: #fffdf7;
+  font-size: 15px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+.inquiry-form textarea { min-height: 126px; }
+.inquiry-form input::placeholder,
+.inquiry-form textarea::placeholder { color: #adb6c2; opacity: 1; }
+.inquiry-form select:invalid { color: #adb6c2; }
+.inquiry-form select option { color: var(--paper-bright); }
+.inquiry-form input:focus-visible,
+.inquiry-form select:focus-visible,
+.inquiry-form textarea:focus-visible {
+  border-bottom-color: var(--gold-light);
+  outline: 3px solid var(--gold-light);
+  outline-offset: 3px;
+}
+.form-help { display: block; margin-top: -12px; color: #b5bdc8; font-size: 10px; line-height: 1.6; }
+.form-submit-row { align-items: flex-start; flex-wrap: wrap; gap: 13px 16px; }
+.button-dark { min-height: 48px; }
+.button-dark:disabled { transform: none; opacity: .72; cursor: wait; }
+.form-note { flex: 1 1 220px; min-height: 24px; color: #c0c7d0; font-size: 11px; line-height: 1.6; }
+.form-note.status-success { color: #9ce0bd; }
+.form-note.status-error { color: #ffc0b7; }
+.form-note.status-submitting { color: var(--gold-light); }
+.form-fineprint { align-items: flex-start; color: #c0c7d0; font-size: 10px; line-height: 1.6; }
+.form-fineprint svg { margin-top: 1px; }
+.honeypot {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+.honeypot input { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; }
+
+@media (max-width: 1050px) {
+  .service-row { grid-template-columns: 52px minmax(0, 1.15fr) minmax(160px, .85fr) 40px; gap: 16px; }
+}
+
+@media (max-width: 760px) {
+  .container { width: min(100% - 42px, 580px); }
+  .site-header { grid-template-columns: 1fr auto; }
+  .hero-main { grid-template-columns: 1fr; gap: 4px; }
+  .hero h1 { font-size: clamp(45px, 9.7vw, 64px); }
+  .hero-lede { max-width: 500px; }
+  .hero-art-column { width: min(100%, 448px); justify-self: center; }
+  .service-row { grid-template-columns: 43px minmax(0, 1fr) 40px; gap: 15px; }
+  .service-points { grid-column: 2; grid-row: 2; grid-template-columns: 1fr 1fr; }
+  .service-link { grid-column: 3; grid-row: 1; }
+}
+
+@media (max-width: 480px) {
+  .container { width: calc(100% - 36px); }
+  .hero-main { padding-top: 40px; }
+  .hero h1 { font-size: clamp(42px, 10.8vw, 53px); }
+  .hero-lede { font-size: 12px; }
+  .hero-disciplines { gap: 7px; }
+  .form-two-up { grid-template-columns: 1fr; gap: 17px; }
+  .form-submit-row { flex-direction: column; align-items: stretch; }
+  .button-dark { width: 100%; }
+  .form-note { flex-basis: auto; }
+  .form-help { margin-top: -10px; }
+  .service-row { grid-template-columns: 34px minmax(0, 1fr) 35px; gap: 10px; }
+  .service-points { grid-template-columns: 1fr; }
+  .work-title-row { align-items: center; }
+}
+
+@media (max-width: 360px) {
+  .container { width: calc(100% - 32px); }
+  .hero h1 { font-size: 42px; }
+  .hero-eyebrow { font-size: 7px; }
+  .hero-brandline { font-size: 8px; }
+  .hero-actions { gap: 10px; }
+  .hero-actions .button { padding-inline: 12px; }
+  .hero-work-link { font-size: 9px; }
+  .process-signoff { column-gap: 7px; }
+  .contact-sticker { width: 61px; height: 61px; font-size: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link { transition-duration: .01ms !important; }
+}
+
+
+.contact-direct-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.contact-direct-link { display: inline-flex; min-height: 45px; align-items: center; gap: 9px; padding: 9px 12px; border: 1px solid rgba(16,26,43,.25); color: var(--ink); font-size: 11px; transition: background .18s ease, color .18s ease, border-color .18s ease; }
+.contact-direct-link:hover { border-color: var(--ink); background: var(--ink); color: var(--paper-bright); }
+.contact-direct-link-email small { color: #5e6978; font-size: 10px; }
+.contact-direct-link-email:hover small { color: #d5dbe3; }
+.contact-direct-link-whatsapp { border-color: rgba(35,124,84,.45); color: #176447; }
+.contact-direct-link-whatsapp:hover { border-color: #176447; background: #176447; color: white; }
+@media (max-width: 480px) {
+  .contact-direct-actions { align-items: stretch; flex-direction: column; }
+  .contact-direct-link { justify-content: flex-start; width: 100%; min-height: 48px; }
+}
+
+.form-whatsapp-fallback { color: var(--gold-light); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.form-whatsapp-fallback:hover { color: #ffffff; }
+.form-whatsapp-fallback:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+.whatsapp-float {
+  position: fixed;
+  z-index: 100;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  min-height: 52px;
+  max-width: calc(100vw - 32px);
+  align-items: center;
+  gap: 10px;
+  padding: 0 17px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 999px;
+  background: #176b4b;
+  box-shadow: 0 10px 28px rgba(10,30,20,.28);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 650;
+  transition: background .18s ease, transform .18s ease, opacity .18s ease, visibility .18s ease;
+}
+.whatsapp-float:hover { transform: translateY(-2px); background: #0f563b; }
+.whatsapp-float:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 3px; }
+.whatsapp-float.is-hidden { transform: translateY(8px); opacity: 0; visibility: hidden; pointer-events: none; }
+
+@media (max-width: 480px) {
+  .whatsapp-float { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); min-height: 48px; padding-inline: 14px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float { transition-duration: .01ms !important; }
+}

@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+AGENTS.md
+.env*
+!.env.example
+.open-next/
+.cloudflare/
+.dev.vars
